@@ -1,0 +1,43 @@
+Tenemos un computador de 64-bits que dispone de 32 registros de propósito general (x0-x31). La anchura de memoria es de 32 bits. La ordenación que usa es little-endian. Para acceder a los datos de la memoria utiliza un direccionamiento indirecto. Puede acceder tanto a datos alineados como no alineados. Estas son algunas de las instrucciones disponibles:
+
+    li rd, valor: Carga del valor inmediato en el registro rd
+    addi rd, rs, valor: Suma el valor del registro rs más valor y lo almacena en el registro rd
+    lb rd, (rs1): Leer un byte de memoria y guardarlo en rd
+    lh rd, (rs1): Leer una media palabra de memoria y guardarla en rd
+    lw rd, (rs1): Leer una palabra de memoria y guardarla en rd
+    ld rd, (rs1): Leer una doble palabra de memoria y guardarla en rd
+    sb rs1, (rs2): Almacenar en memoria el byte que hay en rs1
+    sh rs1, (rs2): Almacenar en memoria la media palabra que hay en rs1
+    sw rs1, (rs2): Almacenar en memoria la palabra que hay en rs1
+    sd rs1, (rs2): Almacenar en memoria la doble palabra que hay en rs1
+
+Este es un volcado de la memoria, correspondiente a las direcciones que comienzan en 0xFF010 y 0xFF020. Los valores están en HEXADECIMAL.
+Dirección 	0 	1 	2 	3 	4 	5 	6 	7 	8 	9 	A 	B 	C 	D 	E 	F
+0xFF010 	AA 	BB 	CC 	DD 	01 	02 	03 	04 	A4 	A3 	A2 	A1 	A0 	1F 	1E 	1A
+0xFF020 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00 	00
+
+Se pide:
+
+a) Indicar el valor de los registros del x1 al x5 cuando se ejecutan estas instrucciones (secuencialente), así como el número de accesos a memoria que emplea cada instrucción de load para leer los datos:
+
+li x1, 0xFF010
+lb x2, (x1)
+addi x1, x1, 2
+lh x3, (x1)
+lw x4, (x1)
+addi x1, x1, 6
+ld x5, (x1)
+
+b) Suponiendo que inicialmente los registros del x1 al x5 contienen los siguientes valores: x1=0,x2=0x22, x3=0x2023, x4=0x1A2B3C4D, x5=0x44332211DDCCBBAA
+
+Escribe el contenido de los 16 bytes de memoria situados desde la dirección 0xFF020 en adelante al terminar de ejecutarse las siguientes instrucciones:
+
+li x1, 0xFF020
+sd x5, (x1)
+li x1, 0xFF022
+sh x3, (x1)
+addi x1, x1, 6
+sw x4, (x1)
+sb x2, (x1)
+
+c) Calcula el número de accesos a memoria que emplea cada instrucción de load para leer los datos (no incluyas los accesos para leer la propia instrucción):
